@@ -2,6 +2,8 @@
 
 실행 가능한 15개 독립 프로젝트를 모은 포트폴리오입니다. 웹 서비스, 업무 자동화, 데이터·엑셀 도구, 테스트 코드로 구성했습니다. 각 프로젝트는 공개 가능한 가상의 자료로 기능을 시연하며 실제 고객의 납품 결과로 소개하지 않습니다.
 
+[온라인 포트폴리오 갤러리](https://ingunbi.github.io/open-service-portfolio/) · [GitHub 소스 저장소](https://github.com/ingunbi/open-service-portfolio)
+
 ## 한눈에 실행하기
 
 저장소를 내려받고 이 디렉터리에서 다음 명령을 실행합니다. [http://localhost:8000](http://localhost:8000/)에 접속하면 실행 화면 또는 결과 미리보기로 이동할 수 있는 갤러리가 열립니다.
