@@ -19,6 +19,9 @@ const filters = document.getElementById('filters');
 const cards = document.getElementById('cards');
 const count = document.getElementById('count');
 const input = document.getElementById('search');
+const publicRepo = 'https://github.com/ingunbi/open-service-portfolio';
+const onPages = location.hostname === 'ingunbi.github.io';
+if (onPages) document.getElementById('source-link').href = publicRepo;
 let chosen='전체';
 const categories=['전체',...new Set(projects.map(p=>p.category))];
 function makeLink(label,href){const node=document.createElement('a');node.textContent=label;node.href=href;return node;}
@@ -26,6 +29,6 @@ function render(){const keyword=input.value.trim().toLowerCase();const visible=p
   for(const btn of filters.querySelectorAll('button')){const active=btn.textContent===chosen;btn.classList.toggle('active',active);btn.setAttribute('aria-pressed',String(active));}
   count.textContent=`${visible.length}개 프로젝트`;cards.replaceChildren();
   if(!visible.length){const empty=document.createElement('p');empty.className='empty-grid';empty.textContent='해당 검색 조건의 프로젝트가 없습니다.';cards.append(empty);return;}
-  for(const p of visible){const card=document.createElement('article');card.className='card';const thumb=makeLink('',p.href);thumb.className='thumb';thumb.setAttribute('aria-label',`${p.title} ${p.cta}`);const img=document.createElement('img');img.src=`previews/${p.slug}.png`;img.alt=`${p.title} 실행 화면 예시`;img.loading='lazy';thumb.append(img);const body=document.createElement('div');body.className='card-body';const meta=document.createElement('span'),heading=document.createElement('h3'),desc=document.createElement('p'),links=document.createElement('div');meta.className='card-meta';meta.textContent=p.category;heading.textContent=p.title;desc.textContent=p.description;links.className='links';links.append(makeLink(p.cta,p.href),makeLink('소스·실행 안내',`${p.slug}/README.md`));body.append(meta,heading,desc,links);card.append(thumb,body);cards.append(card);}
+  for(const p of visible){const card=document.createElement('article');card.className='card';const thumb=makeLink('',p.href);thumb.className='thumb';thumb.setAttribute('aria-label',`${p.title} ${p.cta}`);const img=document.createElement('img');img.src=`previews/${p.slug}.png`;img.alt=`${p.title} 실행 화면 예시`;img.loading='lazy';thumb.append(img);const body=document.createElement('div');body.className='card-body';const meta=document.createElement('span'),heading=document.createElement('h3'),desc=document.createElement('p'),links=document.createElement('div');meta.className='card-meta';meta.textContent=p.category;heading.textContent=p.title;desc.textContent=p.description;links.className='links';links.append(makeLink(p.cta,p.href),makeLink('소스·실행 안내',onPages ? `${publicRepo}/tree/main/${p.slug}` : `${p.slug}/README.md`));body.append(meta,heading,desc,links);card.append(thumb,body);cards.append(card);}
 }
 for(const category of categories){const button=document.createElement('button');button.type='button';button.textContent=category;button.addEventListener('click',()=>{chosen=category;render();});filters.append(button);}input.addEventListener('input',render);document.getElementById('total-count').textContent=String(projects.length);render();
