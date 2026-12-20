@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="ko"
+  ><head
+    ><meta charset="utf-8" /><meta
+      name="viewport"
+      content="width=device-width, initial-scale=1" /><meta
+      name="theme-color"
+      content="#f5f7f9" /><title>웹 수정 실험실 | 오류 재현 및 수정 데모</title
+    ><link rel="stylesheet" href="style.css" /><script
+      src="app.js"
+      defer
+    ></script
+  ></head>
+  <body
+    ><header class="header"
+      ><div class="brand"
+        ><span class="brand-mark" aria-hidden="true">&lt;/&gt;</span
+        ><div
+          ><strong>웹 수정 실험실</strong
+          ><small>프런트엔드 오류 재현 · 결과 검증</small></div
+        ></div
+      ><span class="badge">포트폴리오 데모</span></header
+    ><main class="shell">
+      <section class="hero"
+        ><div
+          ><p class="eyebrow">WEB REPAIR LAB</p
+          ><h1>오류를 재현하고<br />수정을 검증합니다.</h1
+          ><p
+            >가상의 CSS 화면 문제와 JavaScript 설정 저장 문제를 수정 전후로 직접
+            비교하세요.</p
+          ></div
+        ><div class="hero-actions"
+          ><button id="runTests" class="primary">전체 검증 실행</button
+          ><button id="reset" class="outline">예제 초기화</button></div
+        ></section
+      >
+      <div class="summary"
+        ><div><span>재현 사례</span><strong>2건</strong></div
+        ><div><span>검증 항목</span><strong>4개</strong></div
+        ><div
+          ><span>현재 검증 결과</span
+          ><strong id="summaryResult">미실행</strong></div
+        ></div
+      >
+      <section class="case" aria-labelledby="cssTitle"
+        ><header class="case-head"
+          ><div
+            ><span class="case-label">CASE 01 · CSS</span
+            ><h2 id="cssTitle">좁은 화면에서 카드가 넘쳐요</h2
+            ><p
+              >고정 너비로 구성된 정보 카드는 모바일에서 내용이 화면 밖으로 나갈
+              수 있습니다.</p
+            ></div
+          ><span class="type">화면 표시</span></header
+        ><div class="slider"
+          ><label for="viewport"
+            >가상 화면 너비 <strong id="viewportValue">260px</strong></label
+          ><input
+            id="viewport"
+            type="range"
+            min="220"
+            max="420"
+            value="260"
+            step="10" /></div
+        ><div class="comparison"
+          ><article class="preview-card"
+            ><header
+              ><span class="flag before">수정 전</span
+              ><strong>고정 너비 360px</strong
+              ><span id="beforeMeasure" class="measurement"></span></header
+            ><div class="screen" id="beforeScreen"
+              ><div class="mock-product broken-layout"
+                ><span class="mock-icon" aria-hidden="true">▦</span
+                ><div
+                  ><strong>샘플 주문 #A-001</strong
+                  ><small>상태를 확인한 뒤 처리하세요</small></div
+                ><button
+                  type="button"
+                  data-local-action="before"
+                  class="mock-button"
+                  >상세 보기</button
+                ></div
+              ></div
+            >><pre><code>.card { width: 360px; }</code></pre></article
+          ><article class="preview-card"
+            ><header
+              ><span class="flag after">수정 후</span
+              ><strong>부모 너비에 맞춰 배치</strong
+              ><span id="afterMeasure" class="measurement"></span></header
+            ><div class="screen" id="afterScreen"
+              ><div class="mock-product fixed-layout"
+                ><span class="mock-icon" aria-hidden="true">▦</span
+                ><div
+                  ><strong>샘플 주문 #A-001</strong
+                  ><small>상태를 확인한 뒤 처리하세요</small></div
+                ><button
+                  type="button"
+                  data-local-action="after"
+                  class="mock-button"
+                  >상세 보기</button
+                ></div
+              ></div
+            >><pre><code>.card { width: 100%; flex-wrap: wrap; }</code></pre>
+          </article></div
+        ><p class="case-note"
+          ><strong>수정 확인:</strong> 가상 화면 너비를 줄여 보세요. 수정 전은
+          카드 영역 자체에 가로 스크롤이 생기고 수정 후에는 버튼과 정보가 부모
+          영역 안에서 배치됩니다.</p
+        ><p id="detailMessage" class="local-message" role="status" hidden></p
+      ></section>
+      <section class="case" aria-labelledby="jsTitle"
+        ><header class="case-head"
+          ><div
+            ><span class="case-label">CASE 02 · JAVASCRIPT</span
+            ><h2 id="jsTitle">저장했다고 나오지만 새로 열면 사라져요</h2
+            ><p
+              >화면의 임시 변수에만 저장한 값을 브라우저 저장소에서 복원하도록
+              수정합니다.</p
+            ></div
+          ><span class="type">동작 · 저장</span></header
+        ><div class="comparison"
+          ><article class="preview-card setting-card"
+            ><header
+              ><span class="flag before">수정 전</span
+              ><strong>메모리 변수에만 저장</strong></header
+            ><div class="settings"
+              ><div class="settings-row"
+                ><span>알림 설정</span
+                ><label class="toggle-label"
+                  ><input id="brokenToggle" type="checkbox" /><span
+                    id="brokenSwitchText"
+                    >꺼짐</span
+                  ></label
+                ></div
+              ><p>마지막 표시: <strong id="brokenState">꺼짐</strong></p
+              ><div class="buttons"
+                ><button id="brokenSave" class="primary small">저장하기</button
+                ><button id="brokenReload" class="outline small"
+                  >다시 열기 시뮬레이션</button
+                ></div
+              ><p id="brokenLog" class="status-log" role="status"
+                >설정을 저장한 뒤 다시 열어 보세요.</p
+              ></div
+            >><pre><code>temporaryValue = checkbox.checked;</code></pre></article
+          ><article class="preview-card setting-card"
+            ><header
+              ><span class="flag after">수정 후</span
+              ><strong>저장소에 저장 · 복원</strong></header
+            ><div class="settings"
+              ><div class="settings-row"
+                ><span>알림 설정</span
+                ><label class="toggle-label"
+                  ><input id="fixedToggle" type="checkbox" /><span
+                    id="fixedSwitchText"
+                    >꺼짐</span
+                  ></label
+                ></div
+              ><p>마지막 표시: <strong id="fixedState">꺼짐</strong></p
+              ><div class="buttons"
+                ><button id="fixedSave" class="primary small">저장하기</button
+                ><button id="fixedReload" class="outline small"
+                  >다시 열기 시뮬레이션</button
+                ></div
+              ><p id="fixedLog" class="status-log" role="status"
+                >설정을 저장한 뒤 다시 열어 보세요.</p
+              ></div
+            >><pre><code>storage.setItem(key, checkbox.checked);</code></pre>
+          </article></div
+        ><p class="case-note"
+          ><strong>수정 확인:</strong> 두 영역에서 알림을 켜고 저장한 뒤 각각
+          다시 열기 시뮬레이션을 실행하세요. 수정 후 값은 브라우저
+          localStorage에서도 복원됩니다.</p
+        ></section
+      >
+      <section class="case" aria-labelledby="testTitle"
+        ><header class="case-head"
+          ><div
+            ><span class="case-label">VERIFICATION</span
+            ><h2 id="testTitle">검증 결과</h2
+            ><p>좁은 화면과 저장 복원 동작을 수정 전후로 점검합니다.</p></div
+          ><span id="testBadge" class="type">실행 대기</span></header
+        ><div id="testResults" class="test-results"
+          ><p class="empty"
+            >상단의 전체 검증 실행 버튼을 누르면 네 가지 결과가 여기에
+            표시됩니다.</p
+          ></div
+        ></section
+      >
+      <aside class="note"
+        >가상 데이터와 독립적으로 재현 가능한 예제입니다. 실제 고객 서비스에는
+        오류 재현 자료와 사용 환경을 확인한 뒤 수정 범위에 맞춰
+        적용합니다.</aside
+      ><footer>웹 수정 실험실 · 가상 사례로 구성된 독립 데모</footer></main
+    ><div
+      class="sr-only"
+      id="announcement"
+      role="status"
+      aria-live="polite"
+    ></div></body
+></html>

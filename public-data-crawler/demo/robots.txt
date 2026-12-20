@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /page-1.html
+Allow: /page-2.html
+Allow: /page-3.html

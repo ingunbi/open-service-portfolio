@@ -1,0 +1,14 @@
+{
+  "name": "Notion → Google Sheets 업무 기록",
+  "format": "manual-mapping-spec-v1",
+  "trigger": "Notion / Watch Data Source Items (신규 업무)",
+  "action": "Google Sheets / Add a Row",
+  "columns": {
+    "업무명": "업무명",
+    "상태": "상태",
+    "마감일": "마감일",
+    "우선순위": "우선순위"
+  },
+  "credentials": "사용자가 각 연결을 직접 승인",
+  "verification": "Make에서 테스트용 신규 업무 1건으로 Run once 후 시트 행 확인"
+}

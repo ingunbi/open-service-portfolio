@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>견적서 작업대</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="quote-data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <h1>견적서 작업대</h1>
+      </div>
+      <div class="toolbar">
+        <button type="button" id="new-quote" class="button subtle">새 견적서</button>
+        <button type="button" id="load-sample" class="button subtle">예시 불러오기</button>
+        <button type="button" id="save-quote" class="button">견적서 저장</button>
+        <button type="button" id="print-quote" class="button primary">인쇄 · PDF</button>
+      </div>
+    </div>
+  </header>
+  <main class="workspace">
+    <p id="status" class="status" role="status"></p>
+    <div class="columns">
+      <div class="editor">
+        <form id="quote-form">
+          <section class="card" aria-labelledby="details-heading">
+            <h2 id="details-heading">견적 정보</h2>
+            <label class="field">
+              <span>견적 제목</span>
+              <input id="quote-title" type="text" placeholder="예: 홈페이지 제작 견적" maxlength="100">
+            </label>
+            <div class="field-grid">
+              <label class="field">
+                <span>견적 번호</span>
+                <input id="quote-number" type="text" maxlength="40">
+              </label>
+              <label class="field">
+                <span>작성일</span>
+                <input id="quote-date" type="date">
+              </label>
+            </div>
+            <div class="party-grid">
+              <fieldset class="party-fields">
+                <legend>공급처</legend>
+                <label class="field">
+                  <span class="visually-hidden">공급처 회사명</span>
+                  <input id="supplier-name" type="text" placeholder="회사명" maxlength="100">
+                </label>
+                <label class="field">
+                  <span class="visually-hidden">공급처 연락처</span>
+                  <input id="supplier-contact" type="text" placeholder="연락처 또는 이메일" maxlength="200">
+                </label>
+              </fieldset>
+              <fieldset class="party-fields">
+                <legend>거래처</legend>
+                <label class="field">
+                  <span class="visually-hidden">거래처 회사명 또는 이름</span>
+                  <input id="customer-name" type="text" placeholder="회사명 또는 이름" maxlength="100">
+                </label>
+                <label class="field">
+                  <span class="visually-hidden">거래처 연락처</span>
+                  <input id="customer-contact" type="text" placeholder="연락처 또는 이메일" maxlength="200">
+                </label>
+              </fieldset>
+            </div>
+          </section>
+
+          <section class="card" aria-labelledby="items-heading">
+            <div class="card-heading">
+              <h2 id="items-heading">견적 항목</h2>
+              <div class="section-actions">
+                <button type="button" id="import-csv" class="button small">품목 CSV 불러오기</button>
+                <input id="csv-input" type="file" accept=".csv,text/csv" hidden>
+              </div>
+            </div>
+            <div class="items-scroll">
+              <table class="item-edit-table">
+                <colgroup>
+                  <col>
+                  <col class="quantity-column">
+                  <col class="price-column">
+                  <col class="total-column">
+                  <col class="remove-column">
+                </colgroup>
+                <thead>
+                  <tr>
+                    <th scope="col">품목</th>
+                    <th scope="col" class="numeric">수량</th>
+                    <th scope="col" class="numeric">단가 (원)</th>
+                    <th scope="col" class="numeric">금액 (원)</th>
+                    <th scope="col"><span class="visually-hidden">항목 삭제</span></th>
+                  </tr>
+                </thead>
+                <tbody id="items-body"></tbody>
+              </table>
+            </div>
+            <div class="items-footer">
+              <button type="button" id="add-item" class="button small subtle">+ 항목 추가</button>
+              <a id="sample-csv" href="sample-items.csv" download>예시 CSV</a>
+            </div>
+            <p class="hint">CSV 첫 줄에 품목, 수량, 단가를 넣어 주세요.</p>
+          </section>
+
+          <section class="card" aria-labelledby="terms-heading">
+            <h2 id="terms-heading">할인 · 비고</h2>
+            <div class="field-grid">
+              <label class="field">
+                <span>할인 금액 (원)</span>
+                <input id="discount" class="amount-input" type="text" inputmode="numeric" autocomplete="off">
+              </label>
+              <label class="field">
+                <span>부가세율 (%)</span>
+                <input id="tax-rate" class="amount-input" type="number" inputmode="decimal" min="0" max="100" step="0.01">
+              </label>
+            </div>
+            <label class="field">
+              <span>비고</span>
+              <textarea id="memo" rows="3" maxlength="1500" placeholder="결제 조건이나 작업 범위를 적어 주세요."></textarea>
+            </label>
+          </section>
+        </form>
+
+        <section class="card" aria-labelledby="history-heading">
+          <div class="card-heading">
+            <h2 id="history-heading">저장한 견적서</h2>
+          </div>
+          <label class="field">
+            <span class="visually-hidden">저장한 견적서 선택</span>
+            <select id="quote-history">
+              <option value="">저장한 견적서가 없습니다</option>
+            </select>
+          </label>
+          <div class="history-actions">
+            <button type="button" id="load-quote" class="button small" disabled>불러오기</button>
+            <button type="button" id="duplicate-quote" class="button small" disabled>복제</button>
+            <button type="button" id="backup-quotes" class="button small subtle">백업 내보내기</button>
+            <button type="button" id="restore-quotes" class="button small subtle">백업 불러오기</button>
+            <input id="backup-input" type="file" accept=".json,application/json" hidden>
+          </div>
+          <p class="hint">저장 내용은 이 브라우저에 보관됩니다. 다른 기기로 옮기려면 백업을 사용하세요.</p>
+        </section>
+      </div>
+
+      <aside class="preview-panel" aria-labelledby="preview-heading">
+        <div class="preview-bar">
+          <h2 id="preview-heading">미리보기</h2>
+          <span>A4</span>
+        </div>
+        <article id="quote-preview" class="paper" aria-label="인쇄용 견적서">
+          <header class="paper-header">
+            <div class="paper-heading">
+              <h2>견적서</h2>
+              <h3 id="preview-title"></h3>
+            </div>
+            <dl class="paper-meta">
+              <div><dt>견적 번호</dt><dd id="preview-number"></dd></div>
+              <div><dt>작성일</dt><dd id="preview-date"></dd></div>
+            </dl>
+          </header>
+          <div class="party-summary">
+            <div>
+              <h3>공급처</h3>
+              <p id="preview-supplier-name" class="party-name"></p>
+              <p id="preview-supplier-contact" class="party-contact"></p>
+            </div>
+            <div>
+              <h3>거래처</h3>
+              <p id="preview-customer-name" class="party-name"></p>
+              <p id="preview-customer-contact" class="party-contact"></p>
+            </div>
+          </div>
+          <table class="document-items">
+            <thead>
+              <tr>
+                <th scope="col">품목</th>
+                <th scope="col" class="numeric">수량</th>
+                <th scope="col" class="numeric">단가 (원)</th>
+                <th scope="col" class="numeric">금액 (원)</th>
+              </tr>
+            </thead>
+            <tbody id="preview-items"></tbody>
+          </table>
+          <dl class="pricing-summary">
+            <div><dt>품목 합계</dt><dd id="preview-subtotal"></dd></div>
+            <div><dt>할인</dt><dd id="preview-discount"></dd></div>
+            <div><dt>부가세</dt><dd id="preview-tax"></dd></div>
+            <div class="grand-total"><dt>총 견적 금액</dt><dd id="preview-total"></dd></div>
+          </dl>
+          <section class="paper-notes" aria-labelledby="memo-heading">
+            <h3 id="memo-heading">비고</h3>
+            <p id="preview-memo"></p>
+          </section>
+        </article>
+      </aside>
+    </div>
+  </main>
+
+  <template id="item-row-template">
+    <tr>
+      <td><input data-field="name" type="text" aria-label="품목명" placeholder="품목명" maxlength="160"></td>
+      <td><input data-field="quantity" type="text" class="amount-input" inputmode="numeric" aria-label="수량" autocomplete="off"></td>
+      <td><input data-field="price" type="text" class="amount-input" inputmode="numeric" aria-label="단가 (원)" autocomplete="off"></td>
+      <td class="line-total" data-line-total></td>
+      <td><button type="button" class="remove-item" data-remove-item aria-label="이 항목 삭제" title="이 항목 삭제">×</button></td>
+    </tr>
+  </template>
+</body>
+</html>

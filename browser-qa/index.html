@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>문의 작업대 · 브라우저 QA 예제</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="top"><div><span class="mark">Q</span><strong>문의 작업대</strong></div><span class="badge">가상 데이터 · QA 데모</span></header>
+  <main>
+    <section class="intro"><p class="eyebrow">SUPPORT DESK</p><h1>문의 내역</h1><p>신규 문의 접수부터 상태 변경, 재조회까지 브라우저에서 확인합니다.</p></section>
+    <section class="metrics" aria-label="문의 통계">
+      <article><span>전체 문의</span><strong id="total-count">0</strong></article>
+      <article><span>처리 대기</span><strong id="open-count">0</strong></article>
+      <article><span>처리 완료</span><strong id="done-count">0</strong></article>
+    </section>
+    <div class="workspace">
+      <section class="panel create"><h2>문의 접수</h2><p>업무 제목과 유형을 입력하세요.</p>
+        <form id="ticket-form" novalidate>
+          <label for="subject">문의 제목</label><input id="subject" name="subject" placeholder="예: 주문 목록 확인 요청" maxlength="60" required>
+          <label for="type">문의 유형</label><select id="type" name="type"><option>업무 문의</option><option>기술 지원</option><option>기타</option></select>
+          <button class="primary" type="submit">문의 등록</button>
+          <p class="error" id="form-error" role="alert" aria-live="polite"></p>
+        </form>
+      </section>
+      <section class="panel list" aria-labelledby="list-title"><div class="list-head"><h2 id="list-title">문의 목록</h2><label for="filter">처리 상태 <select id="filter"><option value="all">전체</option><option value="open">대기</option><option value="done">완료</option></select></label></div>
+        <div id="ticket-list" aria-live="polite"></div>
+        <p id="empty" hidden>표시할 문의가 없습니다.</p>
+      </section>
+    </div>
+  </main>
+  <footer>문의 자료는 현재 브라우저의 로컬 저장소에만 보관됩니다.</footer>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>업무 연동 작업대</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div>
+        <strong>업무 연동 작업대</strong
+        ><small>Make 시나리오 1개 · 연결 도구 2개</small>
+      </div>
+      <span>가상 실행 · 외부 서비스 미연결</span>
+    </header>
+    <main>
+      <section class="intro">
+        <div>
+          <h1>노션 업무를 시트로 전달하기</h1>
+          <p>입력·열 매핑·실행 결과를 가상 데이터로 먼저 확인합니다.</p>
+        </div>
+        <button id="reset" type="button" class="outline">예시 초기화</button>
+      </section>
+      <section class="flow" aria-label="실행 흐름">
+        <div class="node">
+          <div class="node-icon source-icon">N</div>
+          <div>
+            <span>트리거</span><strong>새 업무 읽기</strong
+            ><small>Notion 데이터 원본</small>
+          </div>
+          <b id="waiting">0건 대기</b>
+        </div>
+        <div class="connector" aria-hidden="true">⟶</div>
+        <div class="node">
+          <div class="node-icon target-icon">▤</div>
+          <div>
+            <span>액션</span><strong>새 행 추가</strong
+            ><small>Google Sheets</small>
+          </div>
+          <b id="written">0행 기록</b>
+        </div>
+      </section>
+      <div class="grid">
+        <section class="card source">
+          <h2>새 업무 등록</h2>
+          <p class="sub">가상 입력 자료를 추가합니다.</p>
+          <form id="task-form">
+            <label for="name">업무명</label
+            ><input
+              id="name"
+              maxlength="80"
+              required
+              placeholder="예: 디자인 시안 검토"
+            />
+            <div class="form-row">
+              <div>
+                <label for="task-status">상태</label
+                ><select id="task-status">
+                  <option>접수</option>
+                  <option>진행중</option>
+                  <option>완료</option>
+                </select>
+              </div>
+              <div>
+                <label for="priority">우선순위</label
+                ><select id="priority">
+                  <option>보통</option>
+                  <option>긴급</option>
+                  <option>낮음</option>
+                </select>
+              </div>
+            </div>
+            <label for="due">마감일</label
+            ><input
+              type="date"
+              id="due"
+              min="2000-01-01"
+              max="2099-12-31"
+              required
+            /><button class="primary" type="submit">대기 업무 추가</button>
+            <p id="task-feedback" role="status" class="feedback"></p>
+          </form>
+          <h3>실행 대기열</h3>
+          <div id="queue"></div>
+        </section>
+        <section class="card mapping">
+          <h2>항목 연결</h2>
+          <p class="sub">
+            원본 속성을 시트 열에 연결합니다. 업무명은 필수입니다.
+          </p>
+          <div class="mapping-list" id="mapping"></div>
+          <div class="button-stack">
+            <button id="run" class="primary" type="button">
+              다음 신규 업무 1건 실행</button
+            ><button id="download-mapping" class="outline" type="button">
+              매핑 명세 저장(JSON)
+            </button>
+          </div>
+          <p id="run-feedback" role="status" class="feedback"></p>
+          <aside>
+            <strong>실행 범위</strong>
+            <p>
+              새 업무 한 건을 읽고 지정한 열에 한 행을 추가합니다. 모의
+              실행에서는 각 업무를 한 번 처리합니다. 실제 실행은 계정 설정과
+              일정에 따릅니다.
+            </p>
+          </aside>
+        </section>
+      </div>
+      <section class="card output">
+        <div class="heading">
+          <div>
+            <h2>시트 출력</h2>
+            <p class="sub">매핑 실행을 통해 생성된 로컬 행</p>
+          </div>
+          <button id="download-csv" type="button" class="outline">
+            CSV 저장
+          </button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>업무명</th>
+                <th>상태</th>
+                <th>마감일</th>
+                <th>우선순위</th>
+              </tr>
+            </thead>
+            <tbody id="results"></tbody>
+          </table>
+        </div>
+        <p id="no-results" class="sub" hidden>
+          기록된 행이 없습니다. 신규 업무를 실행하세요.
+        </p>
+      </section>
+      <section class="card history">
+        <h2>실행 이력</h2>
+        <div id="history"></div>
+      </section>
+    </main>
+    <footer>
+      로컬 업무 연동 예시 · 인증정보를 입력하지 않아도 실행 가능합니다.
+    </footer>
+    <script src="model.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
